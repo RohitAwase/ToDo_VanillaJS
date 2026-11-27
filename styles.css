@@ -1,0 +1,204 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 12px 18px 28px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: black;
+  background: white;
+  border: 2px solid #777;
+}
+
+.app {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin: 3px 0 14px;
+  font-size: clamp(28px, 4vw, 34px);
+}
+
+.add-form {
+  display: grid;
+  grid-template-columns: 1.6fr 1.1fr 1.05fr .72fr;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+input,
+select,
+button {
+  min-width: 0;
+  height: 32px;
+  border: 2px solid #333;
+  border-radius: 0;
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 9px;
+  background: white;
+  color: black;
+}
+
+.add-button {
+  background: black;
+  color: white;
+  cursor: pointer;
+  border-color: black;
+}
+
+.add-button:hover {
+  background: #333;
+}
+
+section {
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.task-row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(120px, 1fr)
+    minmax(130px, 1.25fr)
+    auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  background: black;
+  color: white;
+  font-size: 13px;
+}
+
+.task-row.completed {
+  background: white;
+  color: black;
+}
+
+.task-name {
+  overflow-wrap: anywhere;
+}
+
+.task-date,
+.task-priority {
+  white-space: nowrap;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.icon-button:hover {
+  background: rgba(128, 128, 128, .25);
+}
+
+.icon-button svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.empty-message {
+  color: #666;
+  font-size: 13px;
+  margin: 0;
+  display: none;
+}
+
+.empty-message.visible {
+  display: block;
+}
+
+#status-message {
+  min-height: 18px;
+  color: #666;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 12px;
+  }
+
+  .add-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .add-button {
+    grid-column: span 2;
+  }
+
+  .task-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+  }
+
+  .task-name,
+  .task-date,
+  .task-priority {
+    grid-column: 1;
+  }
+
+  .task-date,
+  .task-priority {
+    font-size: 12px;
+  }
+
+  .task-actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+@media (max-width: 420px) {
+  .add-form {
+    grid-template-columns: 1fr;
+  }
+
+  .add-button {
+    grid-column: auto;
+  }
+}
